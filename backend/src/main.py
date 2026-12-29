@@ -17,6 +17,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from .api.routes.catalogue import catalogue_router
+
+app.include_router(catalogue_router, prefix="/api/ops")
+
 @app.get("/")
 async def health():
     return {"Site is running"}
