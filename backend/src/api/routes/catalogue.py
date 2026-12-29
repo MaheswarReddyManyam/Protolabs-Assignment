@@ -1,13 +1,13 @@
 from fastapi import APIRouter, Request, Response
 
 from src.data.catalogue import MACHINING, MATERIALS, QUANTITY_DISCOUNTS, LEAD_TIMES
-# from ...schemas.quote import QuoteDto
+from ...dto import api_response
 
 catalogue_router =APIRouter(prefix="/catalogue")
 
 @catalogue_router.get("/get")
 def get_catalogue():
-    return {
+    data = {
         "materials": [
             {
                 "code": code,
@@ -38,3 +38,5 @@ def get_catalogue():
             for code, details in LEAD_TIMES.items()
         ],
     }
+
+    return api_response(200, "success", data=data)    

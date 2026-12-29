@@ -1,4 +1,6 @@
+from fastapi import status
 from ..schemas.quote import QuoteDto
+from ..dto import ApiException
 
 from decimal import Decimal, ROUND_HALF_UP
 from ..data.catalogue import MATERIALS, MACHINING, QUANTITY_DISCOUNTS, LEAD_TIMES
@@ -27,7 +29,7 @@ def calculate_price(payload, lead_time: str):
     material = MATERIALS.get(payload.material)
 
     if material is None:
-        raise ValueError("Unsupported material")
+        raise ApiException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Unsupported material", "invalid_material")
 
     # Read and convert dimensions to Decimal
     length = Decimal(str(payload.dimensions.length))
@@ -42,7 +44,7 @@ def calculate_price(payload, lead_time: str):
         or width > Decimal(str(limits["width"]))
         or height > Decimal(str(limits["height"]))
     ):
-        raise ValueError("Part dimensions exceed the maximum allowed size")
+        raise ApiException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Part dimensions exceed the maximum allowed size", "dimensions_exceeded")
 
     quantity = payload.quantity
 
