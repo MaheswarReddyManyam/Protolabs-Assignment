@@ -48,13 +48,6 @@ export default function Home() {
     loadCatalogue();
   }, []);
 
-  function handleFormChange(formData) {
-    setQuoteInput(formData);
-
-    // Previous selection belongs to previous form values.
-    setSelectedQuote(null);
-  }
-
   // Select Standard by default whenever new quotes arrive
   useEffect(() => {
     if (quotes.length === 0) {
@@ -68,9 +61,15 @@ export default function Home() {
 
   }, [quotes]);
 
+  function handleFormChange(formData) {
+    setQuoteInput(formData);
+    // Previous selection belongs to previous form values.
+    setSelectedQuote(null);
+  }
+
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-10">
-      <div className="max-w-6xl mx-auto space-y-8">
+      <div className="max-w-5xl mx-auto space-y-8">
         <header>
           <h1 className="text-3xl font-bold">Instant CNC Quote</h1>
 

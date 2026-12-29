@@ -8,11 +8,11 @@ export default function QuoteOptions({ quotes, selectedQuote, onSelectQuote }) {
     }
 
     function getTotal(quote) {
-        return Number(quote.total ?? 0);
+        return Number(quote.total ?? 0).toFixed(2);
     }
 
     function getUnitPrice(quote) {
-        return Number(quote.unit_price ?? 0);
+        return Number(quote.unit_price ?? 0).toFixed(2);
     }
 
     function getDeliveryDays(quote) {
@@ -26,7 +26,7 @@ export default function QuoteOptions({ quotes, selectedQuote, onSelectQuote }) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {quotes.map((quote, index) => {
                     const name = getOptionName(quote);
-                    const selected = selectedQuote === quote;
+                    const selected = selectedQuote?.lead_time === quote.lead_time;
 
                     return (
                         <button
@@ -37,6 +37,7 @@ export default function QuoteOptions({ quotes, selectedQuote, onSelectQuote }) {
                                 ? "border-blue-600 ring-2 ring-blue-100 shadow-lg"
                                 : "hover:border-gray-400"
                                 }`}
+                            aria-pressed={selected}
                         >
                             <h3 className="font-semibold text-lg capitalize">
                                 {name}
@@ -51,7 +52,7 @@ export default function QuoteOptions({ quotes, selectedQuote, onSelectQuote }) {
                             </p>
 
                             <p className="text-gray-600 mt-3">
-                                Delivery: {quote.delivery_days} days
+                                Delivery: {getDeliveryDays(quote)} days
                             </p>
 
                             <p className="text-sm text-gray-500 mt-1">

@@ -60,7 +60,7 @@ export default function useQuote(formData) {
                 // Ignore responses from older requests.
                 if (currentRequestId !== requestId.current) return;
 
-                const quoteList = Array.isArray(result) ? result : result.data ?? [];
+                const quoteList = result?.data ?? [];
 
                 setQuotes(quoteList);
             } catch (err) {
