@@ -159,11 +159,12 @@ export default function QuoteForm({ materials, onFormChange }) {
             </div>
 
             <div>
-                <label className="block text-sm font-medium mb-2">
+                <label htmlFor="quantity" className="block text-sm font-medium mb-2">
                     Quantity
                 </label>
 
                 <input
+                    id="quantity"
                     type="number"
                     name="quantity"
                     value={formData.quantity}

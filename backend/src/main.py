@@ -4,8 +4,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import HTTPException, RequestValidationError
 from .dto import api_response, ApiException
 
+@asynccontextmanager
 async def lifespan(app: FastAPI):
+    # print("Application starting")
     yield
+    # print("Application shutting down")
 
 app = FastAPI(lifespan=lifespan)
 
@@ -42,6 +45,6 @@ from .api.routes.quotes import quotes_router
 app.include_router(catalogue_router, prefix="/api/ops")
 app.include_router(quotes_router, prefix="/api/ops")
 
-@app.get("/")
+@app.get("/health")
 async def health():
-    return {"Site is running"}
+    return {"status": "ok"}
